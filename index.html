@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 4 Engagement Activity | CRJU 5004</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #1a2744;
+      --gold:    #c8a84b;
+      --gold-lt: #f0dfa0;
+      --slate:   #4a5568;
+      --fog:     #f4f5f7;
+      --white:   #ffffff;
+      --border:  #dde1ea;
+      --green:   #2d6a4f;
+      --green-lt:#d8f3dc;
+      --red:     #9b2335;
+      --red-lt:  #fde8ea;
+      --amber:   #92400e;
+      --amber-lt:#fef3c7;
+      --teal:    #0d6b74;
+      --teal-lt: #d0f0f3;
+      --purple:  #5a3e8a;
+      --purple-lt:#ede8f7;
+      --radius:  8px;
+    }
+
+    body { font-family: 'DM Sans', sans-serif; background: var(--fog); color: var(--navy); line-height: 1.65; }
+
+    .header-bar { background: var(--gold); height: 5px; }
+    header { background: var(--navy); }
+    .header-inner { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem 2rem; }
+    .course-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold-lt); text-transform: uppercase; margin-bottom: 0.6rem; }
+    header h1 { font-family: 'DM Serif Display', serif; font-size: 2rem; font-weight: 400; line-height: 1.2; margin-bottom: 0.4rem; color: #fff; }
+    header h1 span { color: var(--gold); }
+    .header-meta { font-size: 0.85rem; color: #aab4cc; margin-top: 0.75rem; }
+    .header-meta strong { color: var(--gold-lt); }
+
+    main { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem; }
+    .card h2 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; font-weight: 400; border-bottom: 2px solid var(--gold); padding-bottom: 0.5rem; margin-bottom: 1.25rem; }
+    .card p { font-size: 0.95rem; margin-bottom: 0.85rem; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; padding: 0.15rem 0.55rem; border-radius: 4px; font-weight: 600; }
+    .tag-slo  { background: #e8ecf5; color: var(--navy); border: 1px solid #c0c9e0; }
+    .tag-time { background: var(--amber-lt); color: var(--amber); border: 1px solid #fbbf24; }
+    .tag-new  { background: var(--purple-lt); color: var(--purple); border: 1px solid #c0a8f0; }
+
+    .info-box { border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem; font-size: 0.9rem; }
+    .info-box.context { background: var(--teal-lt); border-left: 4px solid var(--teal); }
+    .info-box.tip     { background: var(--amber-lt); border-left: 4px solid #d97706; }
+    .info-box.new     { background: var(--purple-lt); border-left: 4px solid var(--purple); }
+    .info-box strong  { display: block; margin-bottom: 0.3rem; font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; }
+
+    .section { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 2rem; overflow: hidden; }
+    .section-header { background: var(--navy); color: var(--white); padding: 0.85rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
+    .section-num { background: var(--gold); color: var(--navy); font-family: 'DM Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 4px; white-space: nowrap; }
+    .section-header h3 { font-size: 0.95rem; font-weight: 600; }
+    .section-body { padding: 1.5rem; }
+
+    /* Matching grid */
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1rem 0; }
+    @media (max-width: 640px) { .match-grid { grid-template-columns: 1fr; } }
+
+    .match-term {
+      background: var(--navy); color: var(--white);
+      border-radius: var(--radius); padding: 0.75rem 1rem;
+      font-size: 0.88rem; font-weight: 600; line-height: 1.4;
+    }
+    .match-term .term-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold-lt); letter-spacing: 0.08em; display: block; margin-bottom: 0.25rem; }
+
+    .match-select-wrap { display: flex; flex-direction: column; gap: 0.4rem; }
+    .match-select-wrap label { font-size: 0.82rem; color: var(--slate); font-weight: 600; }
+    select.match-select {
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      border: 1.5px solid var(--border); border-radius: 5px;
+      padding: 0.35rem 0.6rem; background: var(--fog); color: var(--navy); cursor: pointer;
+      width: 100%;
+    }
+    select.match-select:focus { outline: 2px solid var(--gold); }
+    select.match-select.correct { border-color: var(--green); background: var(--green-lt); }
+    select.match-select.wrong   { border-color: var(--red);   background: var(--red-lt); }
+
+    /* Scenario blocks */
+    .scenario-card {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 1.5rem; overflow: hidden;
+    }
+    .scenario-card-header {
+      background: #f0f4f8; padding: 0.65rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.65rem;
+    }
+    .scenario-tag { background: var(--slate); color: #fff; font-family: 'DM Mono', monospace; font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.45rem; border-radius: 3px; }
+    .scenario-card-header span { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+    .scenario-card-body { padding: 1.1rem 1.25rem; }
+    .vignette {
+      background: var(--fog); border-left: 3px solid var(--gold);
+      padding: 0.9rem 1.1rem; border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.9rem; margin-bottom: 1.1rem; line-height: 1.7;
+    }
+    .var-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+    .var-pill {
+      font-family: 'DM Mono', monospace; font-size: 0.78rem;
+      padding: 0.2rem 0.6rem; border-radius: 4px; border: 1.5px solid var(--border);
+      background: var(--white); color: var(--navy);
+    }
+    .var-pill .pill-level { font-size: 0.68rem; color: var(--slate); margin-left: 0.3rem; }
+
+    .question-block { margin-bottom: 1.25rem; }
+    .q-label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+    .q-num { display: inline-block; background: var(--navy); color: var(--gold); font-family: 'DM Mono', monospace; font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 3px; margin-right: 0.4rem; }
+
+    .radio-group { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.4rem; }
+    .radio-group label { display: flex; align-items: flex-start; gap: 0.5rem; background: var(--fog); border: 1.5px solid var(--border); border-radius: 5px; padding: 0.45rem 0.85rem; font-size: 0.88rem; cursor: pointer; line-height: 1.4; }
+    .radio-group label:hover { border-color: var(--navy); }
+    .radio-group label:has(input:checked) { background: #e8ecf5; border-color: var(--navy); }
+    .radio-group input[type="radio"] { accent-color: var(--navy); margin-top: 0.2rem; flex-shrink: 0; }
+
+    textarea.response-area {
+      width: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 0.75rem 1rem; resize: vertical; min-height: 90px;
+      color: var(--navy); background: var(--fog); line-height: 1.6;
+    }
+    textarea.response-area:focus { outline: 2px solid var(--gold); border-color: var(--gold); background: var(--white); }
+
+    .feedback-msg { display: none; margin-top: 0.45rem; font-size: 0.83rem; padding: 0.5rem 0.85rem; border-radius: 5px; line-height: 1.55; }
+    .feedback-msg.correct   { background: var(--green-lt); color: var(--green); border-left: 3px solid var(--green); }
+    .feedback-msg.incorrect { background: var(--red-lt);   color: var(--red);   border-left: 3px solid var(--red); }
+    .feedback-msg.info      { background: var(--teal-lt);  color: var(--teal);  border-left: 3px solid var(--teal); }
+
+    .btn { font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600; padding: 0.6rem 1.4rem; border-radius: 5px; border: none; cursor: pointer; transition: opacity 0.15s, transform 0.1s; }
+    .btn:hover { opacity: 0.88; } .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-gold    { background: var(--gold); color: var(--navy); }
+    .btn-sm      { font-size: 0.8rem; padding: 0.4rem 1rem; }
+    .btn-outline { background: transparent; border: 2px solid #4a5a80; color: #c8d0e0; }
+
+    /* Test comparison table */
+    .test-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin: 1rem 0; }
+    .test-table thead tr { background: var(--navy); color: var(--white); }
+    .test-table th { padding: 0.65rem 0.9rem; text-align: left; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.04em; }
+    .test-table td { padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.85rem; }
+    .test-table tr:nth-child(even) td { background: var(--fog); }
+    .test-table tr:last-child td { border-bottom: none; }
+    .test-name { font-family: 'DM Mono', monospace; font-size: 0.82rem; color: var(--navy); font-weight: 600; }
+
+    .progress-bar-wrap { background: var(--border); border-radius: 99px; height: 6px; overflow: hidden; }
+    .progress-bar-fill { background: var(--gold); height: 100%; border-radius: 99px; transition: width 0.4s ease; width: 0%; }
+    .progress-label { font-size: 0.8rem; color: var(--slate); font-family: 'DM Mono', monospace; }
+
+    #submission-section { display: none; }
+    .submission-box { background: var(--navy); color: var(--white); border-radius: var(--radius); padding: 1.75rem; }
+    .submission-box h2 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; font-weight: 400; border-bottom: 2px solid var(--gold); padding-bottom: 0.5rem; margin-bottom: 1.25rem; color: var(--white); }
+    .submission-box p { font-size: 0.9rem; color: #c8d0e0; margin-bottom: 0.75rem; }
+    #submission-output { background: #0f1b35; border: 1px solid #2d3f6a; border-radius: var(--radius); padding: 1.25rem; font-family: 'DM Mono', monospace; font-size: 0.78rem; color: #a8c0f0; line-height: 1.8; white-space: pre-wrap; word-break: break-word; margin: 1rem 0; max-height: 380px; overflow-y: auto; display: none; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+    footer { text-align: center; font-size: 0.8rem; color: #8899bb; padding: 2rem 1rem 3rem; }
+  </style>
+</head>
+<body>
+
+<div class="header-bar"></div>
+<header>
+  <div class="header-inner">
+    <div class="course-label">CRJU 5004 · Statistics for Criminal Justice · Week 4</div>
+    <h1>Engagement Activity: <span>Putting It Together — Review &amp; Test Selection</span></h1>
+    <div class="header-meta">
+      <strong>Type:</strong> Research Scenario Analysis &nbsp;|&nbsp;
+      <strong>Estimated Time:</strong> 30–40 minutes &nbsp;|&nbsp;
+      <strong>Submission:</strong> Copy summary text into Canvas
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <div class="card">
+    <h2>Overview &amp; Purpose</h2>
+    <p>Week 4 is a pivot point in the course. You have just completed the midterm covering Weeks 1–3, and the second half of the course opens with bivariate tests — chi-square, t-tests, and ANOVA. This activity has two purposes that fit the moment.</p>
+    <p>The first is consolidation: Part 1 gives you a structured review of the core concepts from Weeks 1–3. Working through it after the exam is a productive way to close gaps, check what stuck, and connect the terminology to the ideas it represents. The second is orientation: Parts 2 and 3 introduce the practical logic of choosing the right statistical test — the foundational skill that organizes everything in the weeks ahead.</p>
+    <p>No calculation is required. This is a conceptual and reasoning activity. Estimated time is shorter than usual in recognition of the midterm this week.</p>
+
+    <div class="info-box tip" style="margin-top:1rem;">
+      <strong>Suggested timing</strong>
+      Complete Part 1 before or shortly after the midterm as a final review check. Parts 2 and 3 work best after — they introduce ideas you will need for Week 5.
+    </div>
+
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+      <span class="tag tag-slo">SLO 1 — Foundational Procedures</span>
+      <span class="tag tag-slo">SLO 2 — Empirical Application</span>
+      <span class="tag tag-slo">SLO 3 — Data Analysis Skills</span>
+      <span class="tag tag-time">⏱ 30–40 min</span>
+      <span class="tag tag-new">Introduces Week 5 concepts</span>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="card" style="padding:1.25rem 2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+      <span class="progress-label">Your progress</span>
+      <span class="progress-label" id="progress-text">0 of 3 sections complete</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar"></div></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1: CONCEPT REVIEW — WEEKS 1–3
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Section 01</span>
+      <h3>Weeks 1–3 Concept Review — Core Terms &amp; Ideas</h3>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:1rem;">Match each term or concept to the statement that best describes it. After selecting an answer, you will see immediate feedback. Work through all 10 before moving to the scenarios.</p>
+
+      <!-- Match 1 -->
+      <div class="match-grid">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          Ordinal level of measurement
+        </div>
+        <div class="match-select-wrap">
+          <label for="m1">Best described as:</label>
+          <select class="match-select" id="m1" onchange="checkMatch('m1','c','m1-fb')">
+            <option value="">-- select --</option>
+            <option value="a">Categories with no meaningful order and no numeric distance between them</option>
+            <option value="b">Numeric values with a true zero point and equal intervals between values</option>
+            <option value="c">Categories with a meaningful rank order, but intervals between ranks are not necessarily equal</option>
+            <option value="d">Numeric values with equal intervals but no true zero point</option>
+          </select>
+          <div class="feedback-msg" id="m1-fb"></div>
+        </div>
+      </div>
+
+      <div class="match-grid" style="margin-top:0.75rem;">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          Standard error
+        </div>
+        <div class="match-select-wrap">
+          <label for="m2">Best described as:</label>
+          <select class="match-select" id="m2" onchange="checkMatch('m2','b','m2-fb')">
+            <option value="">-- select --</option>
+            <option value="a">The spread of individual values around the sample mean</option>
+            <option value="b">The standard deviation of the sampling distribution — how much sample means vary across repeated samples of the same size</option>
+            <option value="c">The difference between the largest and smallest values in a dataset</option>
+            <option value="d">The probability that the null hypothesis is true</option>
+          </select>
+          <div class="feedback-msg" id="m2-fb"></div>
+        </div>
+      </div>
+
+      <div class="match-grid" style="margin-top:0.75rem;">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          Type I error (α)
+        </div>
+        <div class="match-select-wrap">
+          <label for="m3">Best described as:</label>
+          <select class="match-select" id="m3" onchange="checkMatch('m3','d','m3-fb')">
+            <option value="">-- select --</option>
+            <option value="a">Failing to detect a real effect because the sample was too small</option>
+            <option value="b">Failing to reject the null hypothesis when it is actually false</option>
+            <option value="c">A result that is practically meaningful even if not statistically significant</option>
+            <option value="d">Rejecting the null hypothesis when it is actually true — a false positive</option>
+          </select>
+          <div class="feedback-msg" id="m3-fb"></div>
+        </div>
+      </div>
+
+      <div class="match-grid" style="margin-top:0.75rem;">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          Positive skew
+        </div>
+        <div class="match-select-wrap">
+          <label for="m4">Best described as:</label>
+          <select class="match-select" id="m4" onchange="checkMatch('m4','a','m4-fb')">
+            <option value="">-- select --</option>
+            <option value="a">A distribution where the mean exceeds the median, pulled rightward by a small number of high extreme values</option>
+            <option value="b">A distribution where the median exceeds the mean, pulled leftward by low extreme values</option>
+            <option value="c">A distribution that is perfectly symmetric around its mean</option>
+            <option value="d">A distribution with two distinct peaks</option>
+          </select>
+          <div class="feedback-msg" id="m4-fb"></div>
+        </div>
+      </div>
+
+      <div class="match-grid" style="margin-top:0.75rem;">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          95% confidence interval
+        </div>
+        <div class="match-select-wrap">
+          <label for="m5">Best described as:</label>
+          <select class="match-select" id="m5" onchange="checkMatch('m5','c','m5-fb')">
+            <option value="">-- select --</option>
+            <option value="a">A range that contains 95% of the individual observations in the sample</option>
+            <option value="b">An interval where there is a 95% probability the true mean falls, for this specific interval</option>
+            <option value="c">An interval constructed by a procedure that, over many repeated samples, would capture the true population parameter 95% of the time</option>
+            <option value="d">A range within ±2 standard deviations of the sample mean for any distribution</option>
+          </select>
+          <div class="feedback-msg" id="m5-fb"></div>
+        </div>
+      </div>
+
+      <div class="match-grid" style="margin-top:0.75rem;">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          The median
+        </div>
+        <div class="match-select-wrap">
+          <label for="m6">Best described as:</label>
+          <select class="match-select" id="m6" onchange="checkMatch('m6','b','m6-fb')">
+            <option value="">-- select --</option>
+            <option value="a">The arithmetic average — the sum of all values divided by n</option>
+            <option value="b">The middle value that divides the distribution in half — resistant to extreme values and preferred in skewed distributions</option>
+            <option value="c">The most frequently occurring value in a distribution</option>
+            <option value="d">The value one standard deviation above the mean</option>
+          </select>
+          <div class="feedback-msg" id="m6-fb"></div>
+        </div>
+      </div>
+
+      <div class="match-grid" style="margin-top:0.75rem;">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          One-tailed hypothesis test
+        </div>
+        <div class="match-select-wrap">
+          <label for="m7">Best described as:</label>
+          <select class="match-select" id="m7" onchange="checkMatch('m7','d','m7-fb')">
+            <option value="">-- select --</option>
+            <option value="a">A test used when the sample size is smaller than 30</option>
+            <option value="b">A test that divides the rejection region equally between both tails of the distribution</option>
+            <option value="c">A test appropriate when you have no a priori expectation about the direction of an effect</option>
+            <option value="d">A test where all of α is placed in one tail because the research hypothesis predicts a specific direction</option>
+          </select>
+          <div class="feedback-msg" id="m7-fb"></div>
+        </div>
+      </div>
+
+      <div class="match-grid" style="margin-top:0.75rem;">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          The empirical rule (68-95-99.7)
+        </div>
+        <div class="match-select-wrap">
+          <label for="m8">Best described as:</label>
+          <select class="match-select" id="m8" onchange="checkMatch('m8','a','m8-fb')">
+            <option value="">-- select --</option>
+            <option value="a">In a normal distribution, approximately 68%, 95%, and 99.7% of values fall within ±1, ±2, and ±3 standard deviations of the mean</option>
+            <option value="b">The rule that at least 68% of any distribution's values fall within two standard deviations of the mean</option>
+            <option value="c">The probability that a z-score exceeds ±1.96 under the null hypothesis</option>
+            <option value="d">The minimum sample size required for the central limit theorem to apply</option>
+          </select>
+          <div class="feedback-msg" id="m8-fb"></div>
+        </div>
+      </div>
+
+      <div class="match-grid" style="margin-top:0.75rem;">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          Fail to reject H₀
+        </div>
+        <div class="match-select-wrap">
+          <label for="m9">Best described as:</label>
+          <select class="match-select" id="m9" onchange="checkMatch('m9','c','m9-fb')">
+            <option value="">-- select --</option>
+            <option value="a">Confirming that the null hypothesis is true</option>
+            <option value="b">Proving that no relationship exists between the variables</option>
+            <option value="c">Concluding that the data do not provide sufficient evidence to reject H₀ — not a proof of no effect, just an absence of strong enough evidence</option>
+            <option value="d">A result that only occurs when the p-value is exactly 0.05</option>
+          </select>
+          <div class="feedback-msg" id="m9-fb"></div>
+        </div>
+      </div>
+
+      <div class="match-grid" style="margin-top:0.75rem;">
+        <div class="match-term">
+          <span class="term-label">Term</span>
+          Interquartile range (IQR)
+        </div>
+        <div class="match-select-wrap">
+          <label for="m10">Best described as:</label>
+          <select class="match-select" id="m10" onchange="checkMatch('m10','b','m10-fb')">
+            <option value="">-- select --</option>
+            <option value="a">The difference between the mean and the median</option>
+            <option value="b">The range of the middle 50% of values (Q3 − Q1) — a dispersion measure robust to extreme values</option>
+            <option value="c">The average distance of each value from the mean</option>
+            <option value="d">The width of a 95% confidence interval</option>
+          </select>
+          <div class="feedback-msg" id="m10-fb"></div>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <button class="btn btn-primary btn-sm" onclick="markSection(1)">Mark Section 1 Complete</button>
+      <div class="feedback-msg" id="s1-complete-fb" style="display:none; margin-top:0.75rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2: WHICH TEST? — SCENARIO ANALYSIS
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Section 02</span>
+      <h3>Which Test? — Matching Research Questions to Statistical Approaches</h3>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:0.75rem;">One of the most important skills in applied statistics is recognizing which technique a research question calls for. That judgment depends on two things: the research question itself, and the levels of measurement of the variables involved. Work through the two scenarios below. You are not expected to run any calculations — the goal is to identify and justify the right approach.</p>
+
+      <div class="info-box new">
+        <strong>Looking Ahead — Tests Covered in Weeks 4–5</strong>
+        The table below summarizes the three bivariate tests you will use in the second half of the course. Use it as a reference while working through the scenarios.
+      </div>
+
+      <table class="test-table">
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th>Research Question Type</th>
+            <th>IV Level</th>
+            <th>DV Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="test-name">Chi-square (χ²)</span></td>
+            <td>Is there a relationship between two categorical variables?</td>
+            <td>Nominal or ordinal</td>
+            <td>Nominal or ordinal</td>
+          </tr>
+          <tr>
+            <td><span class="test-name">Independent samples t-test</span></td>
+            <td>Do two independent groups differ on a continuous outcome?</td>
+            <td>Nominal (2 categories)</td>
+            <td>Interval or ratio</td>
+          </tr>
+          <tr>
+            <td><span class="test-name">ANOVA (F-test)</span></td>
+            <td>Do three or more groups differ on a continuous outcome?</td>
+            <td>Nominal (3+ categories)</td>
+            <td>Interval or ratio</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Scenario A -->
+      <div class="scenario-card">
+        <div class="scenario-card-header">
+          <span class="scenario-tag">Scenario A</span>
+          <span>Probation Supervision and Technical Violations</span>
+        </div>
+        <div class="scenario-card-body">
+          <div class="vignette">
+            A state probation agency wants to know whether the <strong>type of supervision</strong> a probationer receives — standard, intensive, or electronic monitoring — is related to whether they <strong>incur a technical violation</strong> within the first year. Data are available from 420 probationers, each assigned to one of the three supervision types.
+          </div>
+
+          <div class="var-pills">
+            <span class="var-pill">supervision_type <span class="pill-level">[nominal, 3 cat.]</span></span>
+            <span class="var-pill">technical_violation <span class="pill-level">[nominal, yes/no]</span></span>
+          </div>
+
+          <div class="question-block">
+            <label class="q-label"><span class="q-num">Q1</span> Which statistical test is most appropriate for this research question?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="sA-q1" value="a" onchange="checkRadio('sA-q1','a','sAq1-fb','✓ Correct. Both variables are categorical (nominal), so this calls for a chi-square test of independence. Chi-square asks whether the observed distribution of violations across supervision types differs significantly from what we\'d expect if supervision type had no relationship to violations.','✗ Not quite. Look at the levels of measurement for both variables. When both the IV and DV are categorical, chi-square is the appropriate test.')"><span>Chi-square test of independence</span></label>
+              <label><input type="radio" name="sA-q1" value="b" onchange="checkRadio('sA-q1','a','sAq1-fb','✓ Correct. Both variables are categorical (nominal), so this calls for a chi-square test of independence. Chi-square asks whether the observed distribution of violations across supervision types differs significantly from what we\'d expect if supervision type had no relationship to violations.','✗ Not quite. Look at the levels of measurement for both variables. When both the IV and DV are categorical, chi-square is the appropriate test.')"><span>Independent samples t-test</span></label>
+              <label><input type="radio" name="sA-q1" value="c" onchange="checkRadio('sA-q1','a','sAq1-fb','✓ Correct. Both variables are categorical (nominal), so this calls for a chi-square test of independence. Chi-square asks whether the observed distribution of violations across supervision types differs significantly from what we\'d expect if supervision type had no relationship to violations.','✗ Not quite. Look at the levels of measurement for both variables. When both the IV and DV are categorical, chi-square is the appropriate test.')"><span>ANOVA (F-test)</span></label>
+              <label><input type="radio" name="sA-q1" value="d" onchange="checkRadio('sA-q1','a','sAq1-fb','✓ Correct. Both variables are categorical (nominal), so this calls for a chi-square test of independence. Chi-square asks whether the observed distribution of violations across supervision types differs significantly from what we\'d expect if supervision type had no relationship to violations.','✗ Not quite. Look at the levels of measurement for both variables. When both the IV and DV are categorical, chi-square is the appropriate test.')"><span>z-test for a single mean</span></label>
+            </div>
+            <div class="feedback-msg" id="sAq1-fb"></div>
+          </div>
+
+          <div class="question-block">
+            <label class="q-label"><span class="q-num">Q2</span> Which of the following is the correct null hypothesis for this test?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="sA-q2" value="a" onchange="checkRadio('sA-q2','b','sAq2-fb','✓ Correct. The chi-square null hypothesis states that the two categorical variables are independent — that supervision type has no relationship to violation status. If H₀ is true, the proportion of probationers with violations would be the same across all three supervision types.','✗ Not quite. The chi-square null is about independence between categorical variables, not about specific means or proportions.')"><span>The mean violation rate is equal across all three supervision groups</span></label>
+              <label><input type="radio" name="sA-q2" value="b" onchange="checkRadio('sA-q2','b','sAq2-fb','✓ Correct. The chi-square null hypothesis states that the two categorical variables are independent — that supervision type has no relationship to violation status. If H₀ is true, the proportion of probationers with violations would be the same across all three supervision types.','✗ Not quite. The chi-square null is about independence between categorical variables, not about specific means or proportions.')"><span>Supervision type and technical violation status are independent — supervision type is not related to whether a probationer incurs a violation</span></label>
+              <label><input type="radio" name="sA-q2" value="c" onchange="checkRadio('sA-q2','b','sAq2-fb','✓ Correct. The chi-square null hypothesis states that the two categorical variables are independent — that supervision type has no relationship to violation status. If H₀ is true, the proportion of probationers with violations would be the same across all three supervision types.','✗ Not quite. The chi-square null is about independence between categorical variables, not about specific means or proportions.')"><span>Intensive supervision produces significantly fewer violations than standard supervision</span></label>
+              <label><input type="radio" name="sA-q2" value="d" onchange="checkRadio('sA-q2','b','sAq2-fb','✓ Correct. The chi-square null hypothesis states that the two categorical variables are independent — that supervision type has no relationship to violation status. If H₀ is true, the proportion of probationers with violations would be the same across all three supervision types.','✗ Not quite. The chi-square null is about independence between categorical variables, not about specific means or proportions.')"><span>Electronic monitoring is the most effective supervision type</span></label>
+            </div>
+            <div class="feedback-msg" id="sAq2-fb"></div>
+          </div>
+
+          <div class="question-block">
+            <label class="q-label"><span class="q-num">Q3</span> Written response (2–3 sentences): If the chi-square test produces a statistically significant result (p &lt; .05), what can the researcher conclude — and what can they <em>not</em> conclude? What would the next analytic step logically be?</label>
+            <textarea class="response-area" id="sA-q3-text" placeholder="Write your response here..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario B -->
+      <div class="scenario-card">
+        <div class="scenario-card-header">
+          <span class="scenario-tag">Scenario B</span>
+          <span>Pretrial Detention Length and Defendant Characteristics</span>
+        </div>
+        <div class="scenario-card-body">
+          <div class="vignette">
+            A public defender's office wants to know whether <strong>defendants who were represented by a public defender</strong> were detained pretrial for a significantly different number of days than those who had <strong>private counsel</strong>. They pull records for 180 defendants — 90 in each group — and record the number of days each was held pretrial.
+          </div>
+
+          <div class="var-pills">
+            <span class="var-pill">counsel_type <span class="pill-level">[nominal, 2 cat.: public / private]</span></span>
+            <span class="var-pill">days_detained <span class="pill-level">[ratio]</span></span>
+          </div>
+
+          <div class="question-block">
+            <label class="q-label"><span class="q-num">Q4</span> Which statistical test is most appropriate for this research question?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="sB-q1" value="a" onchange="checkRadio('sB-q1','b','sBq1-fb','✓ Correct. The IV (counsel type) is nominal with exactly 2 categories, and the DV (days detained) is ratio-level. This is the classic setup for an independent samples t-test: comparing the means of a continuous outcome across two independent groups.','✗ Not quite. Check the levels of measurement. The DV is ratio (a count of days) and the IV has two categories — that combination points to a t-test, not chi-square.')"><span>Chi-square test of independence</span></label>
+              <label><input type="radio" name="sB-q1" value="b" onchange="checkRadio('sB-q1','b','sBq1-fb','✓ Correct. The IV (counsel type) is nominal with exactly 2 categories, and the DV (days detained) is ratio-level. This is the classic setup for an independent samples t-test: comparing the means of a continuous outcome across two independent groups.','✗ Not quite. Check the levels of measurement. The DV is ratio (a count of days) and the IV has two categories — that combination points to a t-test, not chi-square.')"><span>Independent samples t-test</span></label>
+              <label><input type="radio" name="sB-q1" value="c" onchange="checkRadio('sB-q1','b','sBq1-fb','✓ Correct. The IV (counsel type) is nominal with exactly 2 categories, and the DV (days detained) is ratio-level. This is the classic setup for an independent samples t-test: comparing the means of a continuous outcome across two independent groups.','✗ Not quite. Check the levels of measurement. The DV is ratio (a count of days) and the IV has two categories — that combination points to a t-test, not chi-square.')"><span>ANOVA (F-test)</span></label>
+              <label><input type="radio" name="sB-q1" value="d" onchange="checkRadio('sB-q1','b','sBq1-fb','✓ Correct. The IV (counsel type) is nominal with exactly 2 categories, and the DV (days detained) is ratio-level. This is the classic setup for an independent samples t-test: comparing the means of a continuous outcome across two independent groups.','✗ Not quite. Check the levels of measurement. The DV is ratio (a count of days) and the IV has two categories — that combination points to a t-test, not chi-square.')"><span>z-test for a single mean</span></label>
+            </div>
+            <div class="feedback-msg" id="sBq1-fb"></div>
+          </div>
+
+          <div class="question-block">
+            <label class="q-label"><span class="q-num">Q5</span> Why would an ANOVA be the wrong choice here, even though it also compares group means on a continuous outcome?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="sB-q2" value="a" onchange="checkRadio('sB-q2','b','sBq2-fb','✓ Correct. ANOVA is designed for three or more groups. With only two groups, an independent samples t-test is the appropriate and more efficient choice. In fact, when there are exactly two groups, ANOVA and a two-tailed t-test produce equivalent results — but by convention and parsimony, the t-test is used.','✗ Not quite. The issue is the number of groups, not sample size. ANOVA handles three or more groups; with only two groups, the t-test is the right tool.')"><span>ANOVA requires a larger sample size than is available here</span></label>
+              <label><input type="radio" name="sB-q2" value="b" onchange="checkRadio('sB-q2','b','sBq2-fb','✓ Correct. ANOVA is designed for three or more groups. With only two groups, an independent samples t-test is the appropriate and more efficient choice. In fact, when there are exactly two groups, ANOVA and a two-tailed t-test produce equivalent results — but by convention and parsimony, the t-test is used.','✗ Not quite. The issue is the number of groups, not sample size. ANOVA handles three or more groups; with only two groups, the t-test is the right tool.')"><span>ANOVA is designed for three or more groups — with only two groups, the t-test is the appropriate and more direct choice</span></label>
+              <label><input type="radio" name="sB-q2" value="c" onchange="checkRadio('sB-q2','b','sBq2-fb','✓ Correct. ANOVA is designed for three or more groups. With only two groups, an independent samples t-test is the appropriate and more efficient choice. In fact, when there are exactly two groups, ANOVA and a two-tailed t-test produce equivalent results — but by convention and parsimony, the t-test is used.','✗ Not quite. The issue is the number of groups, not sample size. ANOVA handles three or more groups; with only two groups, the t-test is the right tool.')"><span>ANOVA cannot be used with nominal independent variables</span></label>
+              <label><input type="radio" name="sB-q2" value="d" onchange="checkRadio('sB-q2','b','sBq2-fb','✓ Correct. ANOVA is designed for three or more groups. With only two groups, an independent samples t-test is the appropriate and more efficient choice. In fact, when there are exactly two groups, ANOVA and a two-tailed t-test produce equivalent results — but by convention and parsimony, the t-test is used.','✗ Not quite. The issue is the number of groups, not sample size. ANOVA handles three or more groups; with only two groups, the t-test is the right tool.')"><span>ANOVA requires the DV to be measured at the ordinal level</span></label>
+            </div>
+            <div class="feedback-msg" id="sBq2-fb"></div>
+          </div>
+
+          <div class="question-block">
+            <label class="q-label"><span class="q-num">Q6</span> Written response (2–3 sentences): The public defender's office finds a statistically significant difference: defendants with public defenders were detained an average of 18.4 days, compared to 11.2 days for those with private counsel (p = .03). Write a brief plain-language interpretation of this result for a non-statistical audience, including one caution about what this finding does and does not tell us about causation.</label>
+            <textarea class="response-area" id="sB-q3-text" placeholder="Write your interpretation here..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-sm" onclick="markSection(2)">Mark Section 2 Complete</button>
+      <div class="feedback-msg" id="s2-complete-fb" style="display:none; margin-top:0.75rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3: CONNECTING THE LOGIC
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Section 03</span>
+      <h3>Connecting the Logic — From z-Test to Bivariate Tests</h3>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:1rem;">The z-test you practiced in Week 3 and the bivariate tests you are about to learn in Week 5 share the same underlying logic. This section asks you to reason about what connects them.</p>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q7</span> The z-test compares a sample mean to a known population mean. The independent samples t-test compares two sample means to each other. What is the core shared logic that both tests use to decide whether a result is statistically significant?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q7" value="a" onchange="checkRadio('q7','c','q7-fb','✓ Correct. All hypothesis tests — z-test, t-test, chi-square, ANOVA — follow the same basic logic: compute a test statistic that captures how far the observed result is from what H₀ predicts, then compare that statistic to a critical value (or its corresponding p-value) to decide whether the result is too unlikely under H₀ to be attributed to chance.','✗ Not quite. Think about what the z-test procedure involved: computing a test statistic, comparing it to a critical value, and making a decision. The same logic applies to all hypothesis tests.')"><span>Both tests require the data to be normally distributed before any conclusions can be drawn</span></label>
+          <label><input type="radio" name="q7" value="b" onchange="checkRadio('q7','c','q7-fb','✓ Correct. All hypothesis tests — z-test, t-test, chi-square, ANOVA — follow the same basic logic: compute a test statistic that captures how far the observed result is from what H₀ predicts, then compare that statistic to a critical value (or its corresponding p-value) to decide whether the result is too unlikely under H₀ to be attributed to chance.','✗ Not quite. Think about what the z-test procedure involved: computing a test statistic, comparing it to a critical value, and making a decision. The same logic applies to all hypothesis tests.')"><span>Both tests require a sample size of at least 100 to produce reliable results</span></label>
+          <label><input type="radio" name="q7" value="c" onchange="checkRadio('q7','c','q7-fb','✓ Correct. All hypothesis tests — z-test, t-test, chi-square, ANOVA — follow the same basic logic: compute a test statistic that captures how far the observed result is from what H₀ predicts, then compare that statistic to a critical value (or its corresponding p-value) to decide whether the result is too unlikely under H₀ to be attributed to chance.','✗ Not quite. Think about what the z-test procedure involved: computing a test statistic, comparing it to a critical value, and making a decision. The same logic applies to all hypothesis tests.')"><span>Both compute a test statistic that measures how far the observed result departs from H₀, then compare it to a critical value to decide whether to reject the null hypothesis</span></label>
+          <label><input type="radio" name="q7" value="d" onchange="checkRadio('q7','c','q7-fb','✓ Correct. All hypothesis tests — z-test, t-test, chi-square, ANOVA — follow the same basic logic: compute a test statistic that captures how far the observed result is from what H₀ predicts, then compare that statistic to a critical value (or its corresponding p-value) to decide whether the result is too unlikely under H₀ to be attributed to chance.','✗ Not quite. Think about what the z-test procedure involved: computing a test statistic, comparing it to a critical value, and making a decision. The same logic applies to all hypothesis tests.')"><span>Both tests are only appropriate when the independent variable has exactly two categories</span></label>
+        </div>
+        <div class="feedback-msg" id="q7-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q8</span> A researcher has three groups (released, detained, transferred to electronic monitoring) and wants to compare their mean risk scores at intake. Using the table in Section 2 as a guide, which test applies — and why would a t-test not be appropriate here?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q8" value="a" onchange="checkRadio('q8','c','q8-fb','✓ Correct. ANOVA (analysis of variance) is designed for comparing means across three or more groups. A t-test can only directly compare two groups; applying it to three groups would require multiple pairwise tests, which inflates the Type I error rate. ANOVA tests all group differences simultaneously in a single analysis.','✗ Not quite. The key issue is the number of groups. Look again at the test selection table: which test handles three or more groups with a continuous DV?')"><span>Chi-square — because risk scores are being compared across categories</span></label>
+          <label><input type="radio" name="q8" value="b" onchange="checkRadio('q8','c','q8-fb','✓ Correct. ANOVA (analysis of variance) is designed for comparing means across three or more groups. A t-test can only directly compare two groups; applying it to three groups would require multiple pairwise tests, which inflates the Type I error rate. ANOVA tests all group differences simultaneously in a single analysis.','✗ Not quite. The key issue is the number of groups. Look again at the test selection table: which test handles three or more groups with a continuous DV?')"><span>t-test — it can be extended to handle three groups with a correction factor</span></label>
+          <label><input type="radio" name="q8" value="c" onchange="checkRadio('q8','c','q8-fb','✓ Correct. ANOVA (analysis of variance) is designed for comparing means across three or more groups. A t-test can only directly compare two groups; applying it to three groups would require multiple pairwise tests, which inflates the Type I error rate. ANOVA tests all group differences simultaneously in a single analysis.','✗ Not quite. The key issue is the number of groups. Look again at the test selection table: which test handles three or more groups with a continuous DV?')"><span>ANOVA — because there are three groups and the DV (risk score) is continuous; a t-test is only appropriate for two groups</span></label>
+          <label><input type="radio" name="q8" value="d" onchange="checkRadio('q8','c','q8-fb','✓ Correct. ANOVA (analysis of variance) is designed for comparing means across three or more groups. A t-test can only directly compare two groups; applying it to three groups would require multiple pairwise tests, which inflates the Type I error rate. ANOVA tests all group differences simultaneously in a single analysis.','✗ Not quite. The key issue is the number of groups. Look again at the test selection table: which test handles three or more groups with a continuous DV?')"><span>z-test — because the sample is large enough for the normal approximation</span></label>
+        </div>
+        <div class="feedback-msg" id="q8-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q9</span> Written response (3–4 sentences): Reflect on the most challenging concept from Weeks 1–3 for you personally. What was confusing or counterintuitive about it, and how has working through this activity helped (or not yet helped) clarify it? Be specific — name the concept and describe what tripped you up.</label>
+        <textarea class="response-area" id="q9-text" placeholder="Write your reflection here — be specific about what you found difficult and why..."></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-sm" onclick="markSection(3)">Mark Section 3 Complete</button>
+      <div class="feedback-msg" id="s3-complete-fb" style="display:none; margin-top:0.75rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- SUBMISSION -->
+  <div id="submission-section">
+    <div class="submission-box">
+      <h2>Generate Your Submission Summary</h2>
+      <p>Click the button below to generate a full summary of your responses. Copy the entire text block and paste it into the Canvas text entry box for this activity.</p>
+      <p style="color:#f0dfa0;"><strong>Completion grade:</strong> Full credit for genuine engagement with all sections. No penalty for incorrect multiple-choice answers — the feedback is the learning.</p>
+      <button class="btn btn-gold" onclick="generateSummary()">Generate Submission Text</button>
+      <div id="submission-output"></div>
+      <div style="text-align:right; display:none;" id="copy-wrap">
+        <button class="btn btn-outline btn-sm" onclick="copyToClipboard()">Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  CRJU 5004 · Statistics for Criminal Justice <br>
+  Week 4 Engagement Activity
+</footer>
+
+<script>
+  // ─── MATCH FEEDBACK ────────────────────────────────────────────────
+  const matchAnswers = {
+    m1: { correct: 'c', msg: '✓ Correct. Ordinal variables have a meaningful rank order (e.g., low/medium/high risk), but the distance between ranks is not necessarily equal or known.', wrong: '✗ Not quite. Ordinal means ranked — there is a meaningful order, but the intervals between ranks are not guaranteed to be equal. Think: risk level (low/medium/high) has order but we cannot say "medium" is exactly twice "low."' },
+    m2: { correct: 'b', msg: '✓ Correct. The standard error (SE = s/√n) is the standard deviation of the sampling distribution. It tells you how much sample means typically vary from the true population mean across repeated samples of size n.', wrong: '✗ Not quite. Standard error is not the same as standard deviation. The SE measures variability in sample statistics (how much the sample mean bounces around), not variability in individual data points.' },
+    m3: { correct: 'd', msg: '✓ Correct. A Type I error is a false positive — rejecting H₀ when it is actually true. The probability of this error is α, which is why we set α before running the test.', wrong: '✗ Not quite. Type I error = false positive = rejecting a true null hypothesis. Type II error (failing to detect a real effect) is the false negative.' },
+    m4: { correct: 'a', msg: '✓ Correct. In a positively skewed (right-skewed) distribution, the mean is pulled above the median by a small number of high extreme values. Classic examples in CJ: prior arrests, sentence length, time to rearrest.', wrong: '✗ Not quite. Positive skew = the long tail extends to the right = the mean exceeds the median. Common in CJ data where most cases cluster low but a few extreme values stretch the distribution.' },
+    m5: { correct: 'c', msg: '✓ Correct. This is the correct and careful interpretation. The 95% refers to the long-run procedure, not to the specific interval you computed. For your specific interval, the true mean either falls in it or it does not — there is no probability about it.', wrong: '✗ Not quite. The most common misstatement is option B — "95% probability the true mean is in this interval." The 95% describes the long-run reliability of the procedure, not the specific interval.' },
+    m6: { correct: 'b', msg: '✓ Correct. The median is the middle value. Its key advantage over the mean is resistance to extreme values (outliers), making it preferred when a distribution is skewed.', wrong: '✗ Not quite. The median is the middle value — not the average (that is the mean) and not the most common value (that is the mode).' },
+    m7: { correct: 'd', msg: '✓ Correct. One-tailed tests concentrate all of α in a single tail because the research hypothesis is directional — predicting specifically higher or specifically lower. They require strong theoretical justification before seeing the data.', wrong: '✗ Not quite. One-tailed tests are defined by directional hypotheses, not by sample size. The key is whether you have a specific, theoretically grounded prediction about the direction of the effect.' },
+    m8: { correct: 'a', msg: '✓ Correct. The empirical rule applies specifically to normal distributions: ±1σ captures ~68%, ±2σ captures ~95%, and ±3σ captures ~99.7% of values.', wrong: '✗ Not quite. The empirical rule (68-95-99.7) applies specifically to normal distributions and refers to the proportions of values within ±1, ±2, and ±3 standard deviations of the mean.' },
+    m9: { correct: 'c', msg: '✓ Correct. "Fail to reject H₀" is not the same as "prove H₀ is true." It means the data do not provide sufficient evidence against H₀ at the chosen α level — an absence of evidence, not evidence of absence.', wrong: '✗ Not quite. Failing to reject H₀ is not a confirmation that H₀ is true. It is simply a statement that the data do not provide enough evidence to reject it.' },
+    m10: { correct: 'b', msg: '✓ Correct. IQR = Q3 − Q1. It spans the middle 50% of the distribution and is not affected by extreme values at the tails, making it a better measure of spread than the range when outliers are present.', wrong: '✗ Not quite. The IQR = Q3 − Q1. It captures the spread of the middle 50% of cases and is robust to outliers — which is why it is paired with the median when distributions are skewed.' },
+  };
+
+  function checkMatch(id, correctVal, fbId) {
+    const el = document.getElementById(id);
+    const val = el.value;
+    if (!val) return;
+    const ans = matchAnswers[id];
+    const ok = val === correctVal;
+    el.className = 'match-select ' + (ok ? 'correct' : 'wrong');
+    const fb = document.getElementById(fbId);
+    fb.className = 'feedback-msg ' + (ok ? 'correct' : 'incorrect');
+    fb.textContent = ok ? ans.msg : ans.wrong;
+    fb.style.display = 'block';
+  }
+
+  // ─── RADIO FEEDBACK ────────────────────────────────────────────────
+  function checkRadio(name, correctVal, fbId, correctMsg, wrongMsg) {
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+      r.addEventListener('change', function() {}, { once: false });
+    });
+    const selected = document.querySelector(`input[name="${name}"]:checked`);
+    if (!selected) return;
+    const fb = document.getElementById(fbId);
+    const ok = selected.value === correctVal;
+    fb.className = 'feedback-msg ' + (ok ? 'correct' : 'incorrect');
+    fb.textContent = ok ? correctMsg : wrongMsg;
+    fb.style.display = 'block';
+  }
+
+  // Wire radios on change
+  ['sA-q1','sA-q2','sB-q1','sB-q2','q7','q8'].forEach(name => {
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+      r.addEventListener('change', function() {
+        const fbId = name.replace(/-/g,'') + '-fb';
+        // find by data pattern
+        const fb = document.getElementById(
+          name === 'sA-q1' ? 'sAq1-fb' :
+          name === 'sA-q2' ? 'sAq2-fb' :
+          name === 'sB-q1' ? 'sBq1-fb' :
+          name === 'sB-q2' ? 'sBq2-fb' :
+          name + '-fb'
+        );
+        if (!fb) return;
+        // answer key
+        const keys = { 'sA-q1':'a','sA-q2':'b','sB-q1':'b','sB-q2':'b','q7':'c','q8':'c' };
+        const msgs = {
+          'sA-q1': ['✓ Correct. Both variables are categorical (nominal), so chi-square is appropriate. Chi-square tests whether the observed distribution of violations across supervision types differs from what we\'d expect if the two variables were independent.', '✗ Not quite. Both the IV and DV are categorical here. When both variables are nominal or ordinal, chi-square is the right test.'],
+          'sA-q2': ['✓ Correct. The chi-square null hypothesis states that the two variables are independent — that supervision type has no relationship to violation status. The proportion with violations would be the same across all supervision types if H₀ is true.', '✗ Not quite. Chi-square tests independence between categorical variables. H₀ says the two variables are unrelated.'],
+          'sB-q1': ['✓ Correct. IV is nominal (2 categories) and DV is ratio-level. This is the classic independent samples t-test setup: comparing the mean of a continuous outcome across two independent groups.', '✗ Not quite. The DV is continuous (days, ratio-level) and the IV has two categories — that combination calls for a t-test.'],
+          'sB-q2': ['✓ Correct. ANOVA handles three or more groups. With only two groups, the t-test is the appropriate choice. With exactly two groups, a two-tailed t-test and ANOVA actually produce equivalent results, but t-test is used by convention.', '✗ Not quite. The issue is number of groups. ANOVA is for three or more; with two groups, use the t-test.'],
+          'q7':    ['✓ Correct. All hypothesis tests share the same core logic: compute a test statistic measuring how far the observed result departs from H₀, then compare it to a critical value to decide whether to reject H₀.', '✗ Not quite. Think back to the z-test steps: compute a statistic, compare to critical value, decide. That same 5-step logic applies to every inferential test.'],
+          'q8':    ['✓ Correct. ANOVA is designed for three or more groups. Applying multiple t-tests would inflate the Type I error rate; ANOVA tests all group differences simultaneously.', '✗ Not quite. Look at the test selection table: three groups + continuous DV = ANOVA.'],
+        };
+        const ok = this.value === keys[name];
+        fb.className = 'feedback-msg ' + (ok ? 'correct' : 'incorrect');
+        fb.textContent = msgs[name][ok ? 0 : 1];
+        fb.style.display = 'block';
+      });
+    });
+  });
+
+  // ─── SECTION COMPLETION ────────────────────────────────────────────
+  const sectionComplete = {1: false, 2: false, 3: false};
+
+  function markSection(n) {
+    const writtenMap = {
+      1: null,
+      2: ['sA-q3-text', 'sB-q3-text'],
+      3: 'q9-text'
+    };
+    const fb_el = document.getElementById(`s${n}-complete-fb`);
+
+    if (n === 1) {
+      // For matching section, just check at least half are answered
+      const answered = ['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10']
+        .filter(id => document.getElementById(id).value !== '').length;
+      if (answered < 8) {
+        fb_el.className = 'feedback-msg incorrect';
+        fb_el.textContent = 'Please answer at least 8 of the 10 matching questions before marking this section complete.';
+        fb_el.style.display = 'block';
+        return;
+      }
+    } else if (n === 2) {
+      const ids = writtenMap[2];
+      const allFilled = ids.every(id => document.getElementById(id).value.trim().length >= 40);
+      if (!allFilled) {
+        fb_el.className = 'feedback-msg incorrect';
+        fb_el.textContent = 'Please complete both written responses before marking this section done.';
+        fb_el.style.display = 'block';
+        return;
+      }
+    } else {
+      const written = document.getElementById(writtenMap[n]).value.trim();
+      if (written.length < 40) {
+        fb_el.className = 'feedback-msg incorrect';
+        fb_el.textContent = 'Please complete the written reflection before marking this section done.';
+        fb_el.style.display = 'block';
+        return;
+      }
+    }
+
+    sectionComplete[n] = true;
+    fb_el.className = 'feedback-msg correct';
+    fb_el.textContent = `✓ Section ${n} marked complete.`;
+    fb_el.style.display = 'block';
+    const done = Object.values(sectionComplete).filter(Boolean).length;
+    document.getElementById('progress-bar').style.width = Math.round(done / 3 * 100) + '%';
+    document.getElementById('progress-text').textContent = `${done} of 3 sections complete`;
+    if (done >= 1) document.getElementById('submission-section').style.display = 'block';
+  }
+
+  // ─── SUBMISSION ────────────────────────────────────────────────────
+  function matchVal(id) { const el = document.getElementById(id); return el ? (el.options[el.selectedIndex]?.text || '[not answered]') : '[not answered]'; }
+  function radio(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? (el.parentElement.querySelector('span')?.textContent || el.value) : '[not answered]'; }
+  function txt(id) { const el = document.getElementById(id); return el ? (el.value.trim() || '[not answered]') : '[not answered]'; }
+
+  function generateSummary() {
+    const now = new Date().toLocaleString();
+    let t = `CRJU 5004 — Week 4 Engagement Activity: Putting It Together — Review & Test Selection\n`;
+    t += `Submitted: ${now}\n${'='.repeat(65)}\n\n`;
+
+    t += `SECTION 1: Weeks 1–3 Concept Review (Matching)\n${'-'.repeat(50)}\n`;
+    t += `Ordinal measurement: ${matchVal('m1')}\n`;
+    t += `Standard error: ${matchVal('m2')}\n`;
+    t += `Type I error: ${matchVal('m3')}\n`;
+    t += `Positive skew: ${matchVal('m4')}\n`;
+    t += `95% confidence interval: ${matchVal('m5')}\n`;
+    t += `The median: ${matchVal('m6')}\n`;
+    t += `One-tailed test: ${matchVal('m7')}\n`;
+    t += `Empirical rule: ${matchVal('m8')}\n`;
+    t += `Fail to reject H₀: ${matchVal('m9')}\n`;
+    t += `IQR: ${matchVal('m10')}\n\n`;
+
+    t += `SECTION 2: Which Test? — Scenario Analysis\n${'-'.repeat(50)}\n`;
+    t += `Scenario A — Test selection: ${radio('sA-q1')}\n`;
+    t += `Scenario A — Null hypothesis: ${radio('sA-q2')}\n`;
+    t += `Scenario A — Written interpretation:\n${txt('sA-q3-text')}\n\n`;
+    t += `Scenario B — Test selection: ${radio('sB-q1')}\n`;
+    t += `Scenario B — Why not ANOVA: ${radio('sB-q2')}\n`;
+    t += `Scenario B — Written interpretation:\n${txt('sB-q3-text')}\n\n`;
+
+    t += `SECTION 3: Connecting the Logic\n${'-'.repeat(50)}\n`;
+    t += `Q7 — Shared hypothesis testing logic: ${radio('q7')}\n`;
+    t += `Q8 — Three groups, continuous DV: ${radio('q8')}\n`;
+    t += `Q9 — Personal reflection on challenging concept:\n${txt('q9-text')}\n\n`;
+
+    t += `${'='.repeat(65)}\nActivity completed via CRJU 5004 Week 4 interactive activity page.\n`;
+
+    const out = document.getElementById('submission-output');
+    out.textContent = t;
+    out.style.display = 'block';
+    document.getElementById('copy-wrap').style.display = 'block';
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function copyToClipboard() {
+    navigator.clipboard.writeText(document.getElementById('submission-output').textContent).then(() => {
+      const btn = document.querySelector('#copy-wrap button');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => btn.textContent = 'Copy to Clipboard', 2500);
+    }).catch(() => {
+      alert('Auto-copy not available. Select all text in the box above and copy manually (Ctrl+A / Cmd+A, then Ctrl+C / Cmd+C).');
+    });
+  }
+</script>
+
+</body>
+</html>
